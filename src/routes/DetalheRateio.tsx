@@ -772,7 +772,7 @@ export function Component() {
             </button>
             <button
               onClick={() => navigate(`/rateios/${id}/novo-reembolso`)}
-              className="hidden md:flex items-center gap-1.5 h-9 px-3 rounded border border-outline text-on-surface text-label-lg font-medium hover:bg-surface transition duration-150 active:scale-[0.97]"
+              className="flex items-center gap-1.5 h-9 px-3 rounded border border-outline text-on-surface text-label-lg font-medium hover:bg-surface transition duration-150 active:scale-[0.97]"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
               Reembolso
@@ -993,7 +993,25 @@ export function Component() {
                   <span className="material-symbols-outlined text-[20px]">receipt_long</span>
                 </button>
               </div>
-              <div className={`flex items-center gap-2 ${fabClosing ? 'animate-fab-disappear' : 'animate-fab-appear'}`}>
+              <div
+                className={`flex items-center gap-2 ${fabClosing ? 'animate-fab-disappear' : 'animate-fab-appear'}`}
+                style={fabClosing ? undefined : { animationDelay: '120ms' }}
+              >
+                <span className="bg-surface text-on-surface text-label-lg px-3 py-1.5 rounded shadow-tier1 whitespace-nowrap">
+                  Reembolso
+                </span>
+                <button
+                  onClick={() => { navigate(`/rateios/${id}/novo-reembolso`); setFabOpen(false) }}
+                  aria-label="Registrar reembolso"
+                  className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container shadow-tier2 hover:opacity-90 active:scale-[0.90] transition"
+                >
+                  <span className="material-symbols-outlined text-[20px]">payments</span>
+                </button>
+              </div>
+              <div
+                className={`flex items-center gap-2 ${fabClosing ? 'animate-fab-disappear' : 'animate-fab-appear'}`}
+                style={fabClosing ? undefined : { animationDelay: '180ms' }}
+              >
                 <span className="bg-surface text-on-surface text-label-lg px-3 py-1.5 rounded shadow-tier1 whitespace-nowrap">
                   Exportar
                 </span>

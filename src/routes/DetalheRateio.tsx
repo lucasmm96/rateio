@@ -113,7 +113,7 @@ function SaldosContent({ resultado, membros, hoje, corrigirIpca, taxasCore, rate
           {currentSaldoReais > 0.01 && (
             <button
               onClick={() => navigate(`/rateios/${rateioId}/novo-reembolso`)}
-              className="mt-3 w-full py-2 rounded text-label-lg text-on-primary-container bg-primary-container hover:opacity-90 active:scale-[0.98] transition"
+              className="mt-3 w-full py-3 rounded text-label-lg text-on-primary-container bg-primary-container hover:opacity-90 active:scale-[0.98] transition"
             >
               Registrar reembolso
             </button>
@@ -332,7 +332,7 @@ function ExtratoContent({
             <button
               key={t}
               onClick={() => setFiltroTipo(t)}
-              className={['px-3 py-1 rounded-full border text-label-md transition duration-150 active:scale-[0.95]', filtroTipo === t ? 'bg-primary-container text-on-primary-container border-transparent' : 'bg-transparent text-on-surface-variant border-outline hover:bg-surface'].join(' ')}
+              className={['px-3 py-2 rounded-full border text-label-md transition duration-150 active:scale-[0.95]', filtroTipo === t ? 'bg-primary-container text-on-primary-container border-transparent' : 'bg-transparent text-on-surface-variant border-outline hover:bg-surface'].join(' ')}
             >
               {t === 'todos' ? 'Todos' : t === 'despesas' ? 'Despesas' : 'Reembolsos'}
             </button>
@@ -343,7 +343,7 @@ function ExtratoContent({
             <button
               key={s}
               onClick={() => setFiltroStatus(s)}
-              className={['px-3 py-1 rounded-full border text-label-md transition duration-150 active:scale-[0.95]', filtroStatus === s ? 'bg-primary-container text-on-primary-container border-transparent' : 'bg-transparent text-on-surface-variant border-outline hover:bg-surface'].join(' ')}
+              className={['px-3 py-2 rounded-full border text-label-md transition duration-150 active:scale-[0.95]', filtroStatus === s ? 'bg-primary-container text-on-primary-container border-transparent' : 'bg-transparent text-on-surface-variant border-outline hover:bg-surface'].join(' ')}
             >
               {s === 'pagas' ? 'Pagas' : s === 'previstas' ? 'Previstas' : 'Todas'}
             </button>
@@ -400,7 +400,7 @@ function ExtratoContent({
       {filtroBar}
       {byMonth.map(grupo => (
         <div key={grupo.key}>
-          <div className="sticky top-14 z-[5] bg-background/90 backdrop-blur-sm py-1.5 mb-2 border-b border-outline">
+          <div className="sticky top-56 z-20 bg-background/90 backdrop-blur-sm py-1.5 mb-2 border-b border-outline">
             <p className="text-label-lg text-on-surface-variant font-semibold">{grupo.label}</p>
           </div>
           <div className="space-y-2">
@@ -486,14 +486,14 @@ function ExtratoContent({
                         <div className="flex items-center gap-1">
                           <button
                             onClick={() => onEditDespesa(d)}
-                            className="text-on-surface-variant hover:text-primary transition duration-150 active:scale-[0.90]"
+                            className="p-2 text-on-surface-variant hover:text-primary transition duration-150 active:scale-[0.90] rounded"
                             aria-label="Editar despesa"
                           >
                             <span className="material-symbols-outlined text-[18px]">edit</span>
                           </button>
                           <button
                             onClick={() => setConfirmandoExcluir(isConfirmando ? null : `d-${d.id}`)}
-                            className="text-on-surface-variant hover:text-error transition duration-150 active:scale-[0.90]"
+                            className="p-2 text-on-surface-variant hover:text-error transition duration-150 active:scale-[0.90] rounded"
                             aria-label="Excluir despesa"
                           >
                             <span className="material-symbols-outlined text-[18px]">delete</span>
@@ -568,14 +568,14 @@ function ExtratoContent({
                         <div className="flex items-center gap-1">
                           <button
                             onClick={() => onEditReembolso(r)}
-                            className="text-on-surface-variant hover:text-primary transition duration-150 active:scale-[0.90]"
+                            className="p-2 text-on-surface-variant hover:text-primary transition duration-150 active:scale-[0.90] rounded"
                             aria-label="Editar reembolso"
                           >
                             <span className="material-symbols-outlined text-[18px]">edit</span>
                           </button>
                           <button
                             onClick={() => setConfirmandoExcluir(isConfirmando ? null : `r-${r.id}`)}
-                            className="text-on-surface-variant hover:text-error transition duration-150 active:scale-[0.90]"
+                            className="p-2 text-on-surface-variant hover:text-error transition duration-150 active:scale-[0.90] rounded"
                             aria-label="Excluir reembolso"
                           >
                             <span className="material-symbols-outlined text-[18px]">delete</span>
@@ -772,7 +772,7 @@ export function Component() {
             </button>
             <button
               onClick={() => navigate(`/rateios/${id}/novo-reembolso`)}
-              className="flex items-center gap-1.5 h-9 px-3 rounded border border-outline text-on-surface text-label-lg font-medium hover:bg-surface transition duration-150 active:scale-[0.97]"
+              className="hidden md:flex items-center gap-1.5 h-9 px-3 rounded border border-outline text-on-surface text-label-lg font-medium hover:bg-surface transition duration-150 active:scale-[0.97]"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
               Reembolso
@@ -988,7 +988,7 @@ export function Component() {
                 <button
                   onClick={() => { navigate(`/rateios/${id}/nova-despesa`); setFabOpen(false) }}
                   aria-label="Nova despesa"
-                  className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container shadow-tier2 hover:opacity-90 active:scale-[0.90] transition"
+                  className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container shadow-tier2 hover:opacity-90 active:scale-[0.90] transition"
                 >
                   <span className="material-symbols-outlined text-[20px]">receipt_long</span>
                 </button>
@@ -1003,7 +1003,7 @@ export function Component() {
                 <button
                   onClick={() => { navigate(`/rateios/${id}/novo-reembolso`); setFabOpen(false) }}
                   aria-label="Registrar reembolso"
-                  className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container shadow-tier2 hover:opacity-90 active:scale-[0.90] transition"
+                  className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container shadow-tier2 hover:opacity-90 active:scale-[0.90] transition"
                 >
                   <span className="material-symbols-outlined text-[20px]">payments</span>
                 </button>
@@ -1018,7 +1018,7 @@ export function Component() {
                 <button
                   onClick={() => { handleExportar(); setFabOpen(false) }}
                   aria-label="Exportar"
-                  className="flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container shadow-tier2 hover:opacity-90 active:scale-[0.90] transition"
+                  className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container shadow-tier2 hover:opacity-90 active:scale-[0.90] transition"
                 >
                   <span className="material-symbols-outlined text-[20px]">download</span>
                 </button>

@@ -220,7 +220,7 @@ export function Component() {
         </main>
 
         {/* Footer — fixed on mobile, static inside modal on md+ */}
-        <div className="fixed md:static bottom-0 inset-x-0 md:inset-auto px-margin md:px-4 pb-6 md:pb-4 pt-3 bg-background/90 md:bg-background backdrop-blur-sm md:backdrop-blur-none border-t border-outline">
+        <div className="fixed md:static bottom-0 inset-x-0 md:inset-auto px-margin md:px-4 pb-6 md:pb-4 pt-3 bg-background/90 md:bg-background backdrop-blur-sm md:backdrop-blur-none border-t border-outline" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <Button
             onClick={salvar}
             loading={salvando}

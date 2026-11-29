@@ -10,7 +10,7 @@ function Header({ title, back = false, actions }: HeaderProps) {
   const navigate = useNavigate()
 
   return (
-    <header className="sticky top-0 z-10 apple-material border-b border-outline">
+    <header className="sticky top-0 pt-safe z-10 apple-material border-b border-outline">
       <div className="flex items-center h-14 px-margin gap-3">
         {back && (
           <button
